@@ -1,0 +1,104 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Erdős Problem 367: the abc upper bound r/(r-1) for two consecutive integers"
+  description: >-
+    Write B_r(m) for the r-full part of m. Assuming the abc conjecture (stated as an explicit
+    hypothesis), this formalization proves that for every r >= 2 and every epsilon > 1/(r-1),
+    B_r(n) B_r(n+1) / n^(1+epsilon) tends to 0. Every prime exponent of B_r(m) is at least r,
+    which gives rad(m)^r B_r(m)^(r-1) <= m^r, and the abc conjecture applied to (n, 1, n+1)
+    finishes the proof. The result is known in substance from de Weger and van de Woestijne and
+    from Shorey and Tijdeman; this entry is a formalization of it.
+  authors:
+    - "Manan Gupta"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Manan Gupta"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11N25", "11D75"]
+
+sources:
+  - title: "On the power-free parts of consecutive integers"
+    authors:
+      - "B. M. M. de Weger"
+      - "C. E. van de Woestijne"
+    type: article
+    location: "Acta Arith. 90 (1999), 387-395, Prop. 3.3"
+    relationship: independently-proves
+    note: >-
+      Proposition 3.3 gives the abc bound for the power-free parts of consecutive integers; the
+      same radical argument gives the statement here for B_r. This entry proves it independently
+      in Lean.
+  - title: "Arithmetic properties of blocks of consecutive integers"
+    authors:
+      - "T. N. Shorey"
+      - "R. Tijdeman"
+    type: preprint
+    id: "arXiv:1612.05438"
+    relationship: background
+    note: "Eq. (14) and Theorem 8.1(a)."
+  - title: "Erdős Problem 367 forum thread"
+    contributors:
+      - name: "S. D. Hughes"
+        role: "abc upper bound for r = 2, 3 on the forum"
+    type: web discussion
+    location: "https://www.erdosproblems.com/forum/thread/367"
+    relationship: background
+    note: "Earlier statement of the abc upper bound for small r."
+
+related_formalizations:
+  - id: "https://github.com/mnn31/erdos-lean/blob/4d577d5396eefc68a6a13e6472fa298484608a5a/ErdosLean/Erdos367EvenR.lean"
+    relationship: supersedes
+    note: "The same proof on Lean 4.33.1, importing formal-conjectures."
+  - id: "https://github.com/mnn31/erdos-367-palomar"
+    relationship: other
+    note: "The matching lower bounds (a separate entry)."
+
+status:
+  scope: >-
+    Formalized: the conditional statement in Challenge.lean, with the abc conjecture as an
+    explicit hypothesis, for k = 2. Not formalized: the abc upper bound for k >= 3.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: agent
+      models: ["Claude Opus"]
+      framework: "Claude Code"
+      tool_setup: "AI agents wrote the Lean proof; separate agent referees checked the mathematics and the literature."
+      cost:
+        wall_time: "a few hours of agent runs"
+        spend_usd: "subscription-based"
+        hardware: "API-only, plus a local machine for Lean builds"
+      prompting_notes: "n/a"
+  spend_usd: "subscription-based"
+  notes: "Manan Gupta directed the work, checked the build and axioms, and is responsible for this submission."
+
+fidelity:
+  divergences: >-
+    The abc conjecture is a theorem with sorry in formal-conjectures; here it is the Prop
+    ABC.abcConjecture with the identical body, taken as a hypothesis.
+
+review:
+  status: agent-reviewed
+  reviewers:
+    - "AI agent referee: logic"
+    - "AI agent referee: sources"
+    - "AI agent referee: novelty"
+  notes: "Separate AI agent referees (logic, sources, novelty) checked the mathematics before formalization. No human has reviewed this package; correctness of the Lean proof rests on the Lean kernel and Comparator."
+
+alignment:
+  namespace: "Erdos367"
+  statements:
+    - source: "de Weger and van de Woestijne, Prop. 3.3 (for B_r, k = 2)"
+      lean: "Erdos367.erdos_367.variants.higher_full_parts_abc_two"
+      module: "Challenge"
+      status: "proved"
+      note: "Conditional on ABC.abcConjecture."
+
+acknowledgements: "Built on Mathlib. The definitions and statement follow the formal-conjectures project."
